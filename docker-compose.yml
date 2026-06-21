@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  redis-a:
+    image: redis:7-alpine
+    container_name: redis-a
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly no
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  redis-b:
+    image: redis:7-alpine
+    container_name: redis-b
+    ports:
+      - "6380:6379"
+    command: redis-server --appendonly no
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  redis-c:
+    image: redis:7-alpine
+    container_name: redis-c
+    ports:
+      - "6381:6379"
+    command: redis-server --appendonly no
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
